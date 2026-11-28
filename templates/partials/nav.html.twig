@@ -24,6 +24,9 @@
                                     <i class="fa-solid fa-user"></i>
                                     {{ app.user.prenom }}
                                 </a>
+                                <a href="{{ path('admin') }}" class="logout-link">
+                                    Administration
+                                </a>
 
                                 <a href="{{ path('app_logout') }}" class="logout-link">
                                     Déconnexion
@@ -71,35 +74,24 @@
                                     <div class="row">
                                         <div class="col-md-6 col-sm-6">
                                             <h4>Activités</h4>
+                                            {% set menu_activites = activites_menu() %}
+                                            {% set menu_slugs = menu_activites|map(a => a.slug) %}
                                             <ul>
-                                                <li>
-                                                    <a href="{{ path('app_activites_cours_chevaux') }}">Cours
-                                                        Chevaux</a>
-                                                </li>
-                                                <li>
-                                                    <a href="{{ path('app_activites_poney_club') }}">Cours Poneys</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">Stages</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">Balades</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">Compétitions</a>
-                                                </li>
-                                                <li>
-                                                    <a href="{{ path('app_activites_pension') }}">Pensions</a>
-                                                </li>
-                                                <li>
-                                                    <a href="poney-club-copy.html">Événements</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">Cours Particuliers</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">Autres Activités</a>
-                                                </li>
+                                                {# Pages statiques historiques, masquées dès qu'une activité du même slug existe en base #}
+                                                {% if 'cours-chevaux' not in menu_slugs %}
+                                                    <li><a href="{{ path('app_activites_cours_chevaux') }}">Cours Chevaux</a></li>
+                                                {% endif %}
+                                                {% if 'poney-club' not in menu_slugs %}
+                                                    <li><a href="{{ path('app_activites_poney_club') }}">Cours Poneys</a></li>
+                                                {% endif %}
+                                                {% if 'pension' not in menu_slugs %}
+                                                    <li><a href="{{ path('app_activites_pension') }}">Pensions</a></li>
+                                                {% endif %}
+                                                {% for menu_activite in menu_activites %}
+                                                    <li>
+                                                        <a href="{{ path('app_activites_show', {slug: menu_activite.slug}) }}">{{ menu_activite.titre }}</a>
+                                                    </li>
+                                                {% endfor %}
                                             </ul>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
@@ -140,8 +132,8 @@
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button"
                             aria-expanded="false">Infos pratiques</a>
                         <ul class="dropdown-menu" role="menu">
-                            <li><a class="dropdown-item" href="{{ path('app_planning_tarifs') }}">Planing des
-                                    cours/Tarifs</a></li>
+                            <li><a class="dropdown-item" href="{{ path('app_tarifs') }}">Tarifs</a></li>
+                            <li><a class="dropdown-item" href="{{ path('app_planning') }}">Planning des cours</a></li>
                             <li><a class="dropdown-item" href="{{ path('app_cavalerie') }}">Notre Cavalerie</a></li>
                         </ul>
                     </li>

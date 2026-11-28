@@ -1,0 +1,116 @@
+{% extends 'base.html.twig' %}
+{% block title %}Planning - centre équestre Goudelancourt{% endblock %}
+
+{% block content %}
+{% include 'partials/headers/header-classic.html.twig' with {
+image: 'images/cheval-bai.png',
+title: 'Planning',
+breadcrumb: 'planning'
+}
+%}
+<section class="section">
+    <div class="container">
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="content blog-list">
+                    <div class="blog-wrapper clearfix" data-controller="planning">
+                        <div class="blog-meta">
+                            <small><a href="#">Planning des cours 2026-2027 - hors vacances scolaires</a></small>
+                        </div><!-- end blog-meta -->
+                        <div class="text-center mb-2">
+    <small class="text-muted">
+        <i class="fa-solid fa-filter"></i>
+        Filtrer les cours
+    </small>
+</div>
+                        <div class="planning-filters mb-4">
+
+    <button type="button" class="btn btn-dark planning-filter" data-planning-target="bouton" data-action="planning#filtrer" data-categorie="tous">
+        Tous
+    </button>
+
+    <button type="button" class="btn btn-info planning-filter" data-planning-target="bouton" data-action="planning#filtrer" data-categorie="poney_club">
+        Poney-club
+    </button>
+
+    <button type="button" class="btn btn-warning planning-filter" data-planning-target="bouton" data-action="planning#filtrer" data-categorie="cours_cheval">
+        Cours chevaux
+    </button>
+
+    <button type="button" class="btn btn-success planning-filter" data-planning-target="bouton" data-action="planning#filtrer" data-categorie="equi_handi">
+        Equi-Handi
+    </button>
+
+    <button type="button" class="btn btn-secondary planning-filter" data-planning-target="bouton" data-action="planning#filtrer" data-categorie="cours_particulier">
+        Cours particuliers
+    </button>
+
+</div>
+                        <div class="mb-4 text-center">
+
+                           <div class="row row-cols-1 row-cols-md-2 row-cols-xl-7 g-3 planning-row">
+
+    {% for jour, coursJour in planning %}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-header text-center fw-bold">{{ jour|capitalize }}</div>
+            <div class="card-body">
+                {% for cours in coursJour %}
+                <div class="card {{ cours.categorie.badgeClass }} planning-course mb-2" data-categorie="{{ cours.categorie.value }}" data-planning-target="cours">
+                    <div class="card-body p-2">
+                        <small{% if cours.categorie.timeTextClass %} class="{{ cours.categorie.timeTextClass }}"{% endif %}>{{ cours.heureDebut|date('H\\hi') }} - {{ cours.heureFin|date('H\\hi') }}</small>
+                        <div class="fw-bold">{{ cours.titre }}</div>
+                        {% if cours.description %}
+                        <small{% if cours.categorie.timeTextClass %} class="{{ cours.categorie.timeTextClass }}"{% endif %}>{{ cours.description }}</small>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+                        </div>
+
+                    </div><!-- end blog -->
+                </div><!-- end content -->
+
+                <div class="authorbox">
+                    <div class="site-publisher clearfix">
+                        <img src="uploads/FFE-Logo-Cheval-Club-de-France.jpg" alt="Logo Cheval Club de France" class="img-fluid img-circle">
+                        <a href="single-agency.html" title="">
+                            <h4><small>Vacances Scolaires</small> <span>STAGES</span>🏇🎉</h4>
+                        </a>
+                        <p>Réservez-vite votre stage auprès de votre moniteur...</p>
+
+                        <div class="authorbox-social">
+                            <ul class="list-inline">
+                                <li class="list-inline-item"><a
+                                        href="https://www.facebook.com/centreequestre.goudelancourt/?locale=fr_FR"
+                                        target="_blank"><i class="fa-brands fa-facebook"></i></a></li>
+                                <li class="list-inline-item"><a
+                                        href="https://www.instagram.com/explore/locations/1010368399/centre-equestre-goudelancourt/"
+                                        target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                                <li class="list-inline-item"><a href="{{ path('app_contact') }}"><i
+                                            class="fa-solid fa-envelope"></i></a></li>
+                            </ul><!-- end list -->
+                        </div><!-- end share -->
+                    </div><!-- end publisher -->
+                </div><!-- end details -->
+            </div><!-- end col -->
+
+
+        </div><!-- end row -->
+
+    </div><!-- end container -->
+</section>
+<div class="video-container">
+    <video autoplay muted loop playsinline>
+        <source src="{{ asset('video/poney-video.mp4') }}" type="video/mp4">
+    </video>
+</div>
+{% endblock %}

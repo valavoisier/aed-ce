@@ -1,0 +1,51 @@
+{% if activite.slug == 'poney-club' %}
+    {% set logo = 'uploads/Logo-Poney-Club-de-France.png' %}
+    {% set altLogo = 'Poney Club de France' %}
+{% else %}
+    {% set logo = 'uploads/FFE-Logo-Cheval-Club-de-France.jpg' %}
+    {% set altLogo = 'Cheval Club de France' %}
+{% endif %}
+
+<div class="authorbox">
+    <div class="site-publisher clearfix">
+
+        <img src="{{ asset(logo) }}"
+             alt="{{ altLogo }}"
+             class="img-fluid img-circle">
+
+        <a href="{{ path('app_contact') }}">
+            <h4>
+                <small>Vacances Scolaires & </small>
+                <span>STAGES</span> 🏇🎉
+            </h4>
+        </a>
+
+        <p>
+            Découvrez nos stages et activités pendant les vacances.
+            Renseignez-vous auprès de votre moniteur ou contactez-nous pour connaître le programme.
+        </p>
+
+        <div class="authorbox-social">
+            <ul class="list-inline">
+                <li class="list-inline-item">
+                    <a href="https://www.facebook.com/centreequestre.goudelancourt/?locale=fr_FR" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                </li>
+
+                <li class="list-inline-item">
+                    <a href="https://www.instagram.com/explore/locations/1010368399/centre-equestre-goudelancourt/" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </li>
+
+                <li class="list-inline-item">
+                    <a href="{{ path('app_contact') }}">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</div>

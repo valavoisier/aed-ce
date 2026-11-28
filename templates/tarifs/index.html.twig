@@ -1,0 +1,132 @@
+{% extends 'base.html.twig' %}
+{% block title %}Tarifs - centre équestre Goudelancourt{% endblock %}
+
+{% block content %}
+{% include 'partials/headers/header-classic.html.twig' with {
+image: 'images/cheval-bai.png',
+title: 'Tarifs',
+breadcrumb: 'tarifs'
+}
+%}
+<section class="section">
+    <div class="container">
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="content blog-list">
+                    <div class="blog-wrapper clearfix">
+                        <div class="blog-meta">
+                            <small><a href="#">Tarifs 2026-2027</a></small>
+                        </div><!-- end blog-meta -->
+                        <div class="blog-media">
+                                    <img src="{{ asset('uploads/aed-facebook-grand.jpg') }}" alt="" class="img-fluid img-rounded">
+                        </div><!-- end media -->
+                    </div><!-- end blog -->
+                </div><!-- end content -->
+
+                <div class="authorbox">
+                    <div class="site-publisher clearfix">
+                        <img src="uploads/FFE-Logo-Cheval-Club-de-France.jpg" alt="Logo Cheval Club de France" class="img-fluid img-circle">
+                        <a href="single-agency.html" title="">
+                            <h4><small>Vacances</small> <span>STAGES</span>🏇🎉</h4>
+                        </a>
+                        <p>Réservez-vite votre stage auprès de votre moniteur...</p>
+
+                        <div class="authorbox-social">
+                            <ul class="list-inline">
+                                <li class="list-inline-item"><a
+                                        href="https://www.facebook.com/centreequestre.goudelancourt/?locale=fr_FR"
+                                        target="_blank"><i class="fa-brands fa-facebook"></i></a></li>
+                                <li class="list-inline-item"><a
+                                        href="https://www.instagram.com/explore/locations/1010368399/centre-equestre-goudelancourt/"
+                                        target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                                <li class="list-inline-item"><a href="{{ path('app_contact') }}"><i
+                                            class="fa-solid fa-envelope"></i></a></li>
+                            </ul><!-- end list -->
+                        </div><!-- end share -->
+                    </div><!-- end publisher -->
+                </div><!-- end details -->
+            </div><!-- end col -->
+
+            <div class="sidebar col-md-4">
+                <div class="widget clearfix">
+                    <div class="banner-widget">
+                        <img src="{{ asset('images/ffe.svg') }}" alt="ffe logo" class="img-fluid img-rounded">
+                    </div>
+                </div>
+
+                <div class="widget clearfix">
+                    <h3 class="widget-title">Tarifs /Activités</h3>
+                    <div class="post-widget">
+                        <div class="media">
+                            <div class="media-body">
+                                <h5>Centre Équestre</h5>
+                                <div class="blog-meta">
+                                    <ul class="list-inline">
+                                        {% for tarif in centreEquestre %}
+                                        <li class="list-inline-item">
+                                            {{ tarif.titre }} : {{ tarif.prix|number_format(2, ',', ' ') }} €
+                                        </li><br>
+                                        {% endfor %}
+                                    </ul>
+                                </div><!-- end blog-meta -->
+                                <h5>Stages chevaux</h5>
+                                <div class="blog-meta">
+                                    <ul class="list-inline">
+                                        {% for tarif in stageCheval %}
+                                        <li class="list-inline-item">
+                                            {{ tarif.titre }} : {{ tarif.prix|number_format(2, ',', ' ') }} €
+                                        </li><br>
+                                        {% endfor %}
+                                    </ul>
+                                </div><!-- end blog-meta -->
+                                <h5>Poney Club</h5>
+                                <div class="blog-meta">
+                                    <ul class="list-inline">
+                                        {% for tarif in poneyClub %}
+                                        <li class="list-inline-item">
+                                            {{ tarif.titre }} : {{ tarif.prix|number_format(2, ',', ' ') }} €
+                                        </li><br>
+                                        {% endfor %}
+                                    </ul>
+                                </div><!-- end blog-meta -->
+                                <h5>Stages poneys</h5>
+                                <div class="blog-meta">
+                                    <ul class="list-inline">
+                                        {% for tarif in stagePoney %}
+                                        <li class="list-inline-item">
+                                            {{ tarif.titre }} : {{ tarif.prix|number_format(2, ',', ' ') }} €
+                                        </li><br>
+                                        {% endfor %}
+                                    </ul>
+                                </div><!-- end blog-meta -->
+
+                                <h5>Pension mensuelle TTC</h5>
+                                <div class="blog-meta">
+                                    <ul class="list-inline">
+                                        {% for tarif in pension %}
+                                        <li class="list-inline-item">
+                                            {{ tarif.titre }} : {{ tarif.prix|number_format(2, ',', ' ') }} €
+                                        </li><br>
+                                        {% endfor %}<br>
+                                        <li class="list-inline-item">Débourrage : sur devis</li>
+                                    </ul>
+                                </div><!-- end blog-meta -->
+                            </div>
+                        </div>
+
+                    </div><!-- end post-widget -->
+                </div><!-- end widget -->
+
+
+            </div><!-- end sidebar -->
+        </div><!-- end row -->
+
+    </div><!-- end container -->
+</section>
+<div class="video-container">
+    <video autoplay muted loop playsinline>
+        <source src="{{ asset('video/poney-video.mp4') }}" type="video/mp4">
+    </video>
+</div>
+{% endblock %}

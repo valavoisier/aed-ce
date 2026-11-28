@@ -4,8 +4,10 @@ namespace App\Controller\Admin;
 
 use App\Controller\Admin\CavalerieCrudController;
 use App\Controller\Admin\MoniteurCrudController;
+use App\Controller\Admin\PlanningCrudController;
 use App\Controller\Admin\TarifCrudController;
 use App\Controller\Admin\UserCrudController;
+use App\Controller\Admin\ActiviteCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -53,9 +55,11 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
         yield MenuItem::linkToRoute('Voir le site', 'fa fa-globe', 'app_home')->setLinkTarget('_blank');
         yield MenuItem::section('Contenu');
+        yield MenuItem::linkTo(ActiviteCrudController::class, 'Activités', 'fas fa-list'); 
         yield MenuItem::linkTo(CavalerieCrudController::class, 'Équidés', 'fas fa-horse');
         yield MenuItem::linkTo(MoniteurCrudController::class, 'Moniteurs', 'fas fa-user');
         yield MenuItem::linkTo(TarifCrudController::class, 'Tarifs', 'fas fa-euro');
+        yield MenuItem::linkTo(PlanningCrudController::class, 'Planning', 'fas fa-calendar-alt');
         yield MenuItem::section('Utilisateurs');
         yield MenuItem::linkTo(UserCrudController::class, 'Utilisateurs', 'fas fa-users');
         // yield MenuItem::linkTo(SomeCrudController::class, 'The Label', 'fas fa-list');

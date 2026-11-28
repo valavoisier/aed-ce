@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
-{% block title %}Contact - centre équestre Goudelancourt{% endblock %}
+{% block title %}Cavalerie - centre équestre Goudelancourt{% endblock %}
 
 {% block content %}
 {% include 'partials/headers/header-classic.html.twig' with {
-        image: 'images/bai.png',
+        image: 'images/cheval-gris.png',
         title: 'Notre cavalerie',
         breadcrumb: 'cavalerie'
     } 
@@ -18,7 +18,7 @@
                         <div class="col-md-3">
                             <div class="course-box shop-wrapper">
                                 <div class="image-wrap entry">
-                                    <img src="{{ asset('uploads/' ~ cheval.image) }}" alt="{{ cheval.nom }}" class="img-fluid">
+                                    <img src="{{ asset('uploads/cavalerie/' ~ cheval.image) }}" alt="{{ cheval.nom }}" class="img-fluid">
                                 </div>
                                 <!-- end image-wrap -->
                                 <div class="course-details shop-box text-center">
@@ -37,7 +37,7 @@
                         <div class="col-md-3">
                             <div class="course-box shop-wrapper">
                                 <div class="image-wrap entry">
-                                    <img src="{{ asset('uploads/' ~ poney.image) }}" alt="{{ poney.nom }}" class="img-fluid">
+                                    <img src="{{ asset('uploads/cavalerie/' ~ poney.image) }}" alt="{{ poney.nom }}" class="img-fluid">
                                 </div>
                                 <div class="course-details shop-box text-center">
                                     <h4>

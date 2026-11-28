@@ -459,7 +459,26 @@ HEADER
 .iconitem a {
     padding-left: 8px !important;
 }
+/*-----------------------------------------
+MENU WIDGET
+-----------------------------------------*/
+.menu-widget {
+    text-align: center;
+}
+.menu-widget h5 a {
+    display: block;    
+    white-space: nowrap;
+}
+.menu-widget small {
+    display: block;
+    white-space: nowrap;
+}
 
+.menu-widget .menu-button {
+    display: inline-block;
+    float: none;
+    margin: 15px auto 0;
+}
 /******************************************
 hero video
 ******************************************/
@@ -631,7 +650,7 @@ MEGA MENU
     border: 1px solid #fff;
     font-weight: bold;
     color: #ffffff !important;
-    display: block;
+    display: inline-block;
     background-color: #111;
     padding: 5px 20px !important;
     max-width: 140px;
@@ -1317,7 +1336,11 @@ hr.invis {
     margin: 30px 0;
 }
 
-
+/*.activite-carousel-image {
+    max-width:80%;
+    object-fit: contain;
+}
+*
 /******************************************
 COURSE MODULES
 ******************************************/
@@ -2619,4 +2642,58 @@ RESPONSIVE
     display: flex;
     gap: 8px;
     align-items: center;
+}
+
+/* ----------------------------------- */
+/* 7 colonnes Bootstrap */
+
+@media (min-width: 1200px) {
+
+    .planning-row > .col {
+        flex: 0 0 auto;
+        width: 14.285714%;
+    }
+
+}
+
+.planning-course {
+    border: 1px solid #dee2e6;
+}
+
+.planning-course .card-body {
+    font-size: .85rem;
+}
+
+.planning-course small {
+    display: block;
+    color: #343a40;
+    /* color: #6c757d; */
+}
+
+/* Filtres du planning : une seule ligne si la place le permet */
+.planning-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.planning-filters .planning-filter {
+    white-space: nowrap;
+}
+
+/* Boutons de filtre plus compacts sous 992px (PC inchangé) */
+@media (max-width: 991.98px) {
+    .planning-filters {
+        gap: .375rem;
+    }
+
+    .planning-filters .planning-filter {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+.card-header {
+    background: #f8f9fa;
 }

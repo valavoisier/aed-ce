@@ -1,0 +1,150 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ activite.titre }} - centre équestre Goudelancourt{% endblock %}
+
+{% block content %}
+
+{% include 'partials/headers/header-classic.html.twig' with {
+    image: 'images/' ~ activite.imageEntete,
+    title: activite.titre,
+    breadcrumb: activite.slug
+} %}
+
+<section class="section">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-8">
+                <div class="content blog-list">
+                    <div class="blog-wrapper clearfix">
+
+                        <div class="blog-meta">
+                            <small><a href="#">{{ activite.capo }}</a></small>
+                            <h3>{{ activite.titrePrincipal }}</h3>
+                        </div><!-- end blog-meta -->
+
+                        <div class="blog-media">
+                            <img src="{{ asset('uploads/activites/' ~ activite.imagePrincipale) }}"
+                                alt="{{ activite.titrePrincipal }}" class="img-fluid img-rounded">
+                        </div><!-- end media -->
+
+                        <div class="blog-desc-big">
+                            <p class="lead">{{ activite.sousTitre }}</p>
+
+                            {{ activite.description|raw }}
+
+                            {# Médias : galerie seule, vidéos seules, les deux, ou rien #}
+                            {% if activite.hasGalerieImages %}
+                                <hr class="invis">
+
+                                <div id="activiteCarousel" class="carousel slide" data-bs-ride="carousel">
+                                    {% if activite.galerieImages|length > 1 %}
+                                        <div class="carousel-indicators">
+                                            {% for image in activite.galerieImages %}
+                                                <button type="button" data-bs-target="#activiteCarousel"
+                                                    data-bs-slide-to="{{ loop.index0 }}"
+                                                    {% if loop.first %}class="active" aria-current="true"{% endif %}
+                                                    aria-label="Image {{ loop.index }}"></button>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+
+                                    <div class="carousel-inner">
+                                        {% for image in activite.galerieImages %}
+                                            <div class="carousel-item{% if loop.first %} active{% endif %}">
+                                                <img src="{{ asset('uploads/activites/' ~ image) }}"
+                                                    class="d-block w-100 rounded activite-carousel-image"
+                                                    alt="{{ activite.titre }} - image {{ loop.index }}"
+                                                    {% if not loop.first %}loading="lazy"{% endif %}>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+
+                                    {% if activite.galerieImages|length > 1 %}
+                                        <button class="carousel-control-prev" type="button"
+                                            data-bs-target="#activiteCarousel" data-bs-slide="prev">
+                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                            <span class="visually-hidden">Précédent</span>
+                                        </button>
+                                        <button class="carousel-control-next" type="button"
+                                            data-bs-target="#activiteCarousel" data-bs-slide="next">
+                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                            <span class="visually-hidden">Suivant</span>
+                                        </button>
+                                    {% endif %}
+                                </div><!-- end carousel -->
+                            {% endif %}
+
+                            {% if activite.hasGalerieVideos %}
+                                <hr class="invis">
+
+                                {% for video in activite.galerieVideos %}
+                                    <div class="ratio ratio-16x9 mb-4">
+                                        <iframe src="{{ video }}" title="{{ activite.titre }} - vidéo {{ loop.index }}"
+                                            loading="lazy" allowfullscreen></iframe>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+
+                            <hr class="invis">
+                        </div><!-- end desc -->
+                    </div><!-- end blog -->
+                </div><!-- end content -->
+
+                {% include 'activites/_annonce.html.twig' %}
+
+            </div><!-- end col -->
+
+            <div class="sidebar col-md-4">
+                <div class="widget clearfix">
+                    <div class="banner-widget">
+                        <img src="{{ asset('uploads/activites/' ~ activite.imageEncart) }}"
+                            alt="{{ activite.titreEncart }}" class="img-fluid img-rounded">
+                    </div>
+                </div>
+
+                <div class="widget clearfix">
+                    <h3 class="widget-title">{{ activite.titreEncart }}</h3>
+                    <div class="newsletter-widget">
+                        {{ activite.descriptionEncart|raw }}
+                    </div>
+                </div><!-- end widget -->
+
+                {% if tarifs is not empty %}
+                    <div class="widget clearfix">
+                        <h3 class="widget-title">Tarifs /Activités</h3>
+                        <div class="post-widget">
+                            <div class="media">
+                                <div class="media-body">
+                                    {% for categorie, items in tarifs %}
+                                        <h5>{{ categorie|replace({'_': ' '})|capitalize }}</h5>
+                                        <div class="blog-meta">
+                                            <ul class="list-inline">
+                                                {% for tarif in items %}
+                                                    <li class="list-inline-item">
+                                                        {{ tarif.titre }} : {{ tarif.prix|number_format(2, ',', ' ') }} €
+                                                    </li><br>
+                                                {% endfor %}
+                                            </ul>
+                                        </div><!-- end blog-meta -->
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div><!-- end post-widget -->
+                    </div><!-- end widget -->
+                {% endif %}
+            </div><!-- end sidebar -->
+
+        </div><!-- end row -->
+    </div><!-- end container -->
+</section>
+
+{% if activite.videoFond %}
+    <div class="video-container">
+        <video autoplay muted loop playsinline>
+            <source src="{{ asset('video/' ~ activite.videoFond) }}" type="video/mp4">
+        </video>
+    </div>
+{% endif %}
+
+{% endblock %}

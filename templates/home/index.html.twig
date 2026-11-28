@@ -78,11 +78,11 @@ surcharge #}
             <div class="col-md-3 col-sm-6">
                 <div class="teammembers">
                     <div class="entry">
-                        <img src="{{ asset('uploads/' ~ m.photo) }}" alt="{{ m.nom }} {{ m.prenom }}" class="img-fluid">
+                        <img src="{{ asset('uploads/moniteurs/' ~ m.photo) }}" alt="{{ m.nom }} {{ m.prenom }}" class="img-fluid">
 
                         <div class="magnifier">
                             <div class="visible-buttons1 teambuttons">
-                                <img src="{{ asset('uploads/' ~ m.diplome) }}" alt="Diplôme de {{ m.nom }} {{ m.prenom }}" class="img-fluid"><p></p>
+                                <img src="{{ asset('uploads/moniteurs/' ~ m.diplome) }}" alt="Diplôme de {{ m.nom }} {{ m.prenom }}" class="img-fluid"><p></p>
 
                                <!-- <div class="social-links">
                                     <a href="#"><i class="fa-brands fa-facebook"></i></a>
@@ -311,7 +311,7 @@ surcharge #}
                     <i class="fa-solid fa-calendar-day"></i>
                     <h4>Planning des cours</h4>
                     <p>un planning clair pour organiser vos séances.</p>
-                    <a href="#" class="readmore">Voir</a>
+                    <a href="{{ path('app_planning') }}" class="readmore">Voir</a>
                 </div>
             </div><!-- end col -->
 
@@ -321,7 +321,7 @@ surcharge #}
                     <h4>Cours chevaux et poney</h4>
                     <p> Une équitation accessible et variée à tous avec des cours toute la semaine et une cavalerie
                         adaptée. Des créneaux horaires libres pour réserver votre cheval et progresser en autonomie</p>
-                    <a href="#" class="readmore">Voir</a>
+                    <a href="{{ path('app_tarifs') }}" class="readmore">Voir</a>
                 </div>
             </div><!-- end col -->
 
@@ -330,7 +330,7 @@ surcharge #}
                     <i class="fa-solid fa-trophy"></i>
                     <h4>Compétition</h4>
                     <p>Accompagnement vers la compétition adapté aux objectifs de chacun.</p>
-                    <a href="#" class="readmore">Voir</a>
+                    <a href="{{ path('app_activites_show', { slug: 'concours' }) }}" class="readmore">Voir</a>
                 </div>
             </div><!-- end col -->
         </div><!-- end row -->
@@ -345,7 +345,7 @@ surcharge #}
                     <p>Nos infrastructures comprennent un manège couvert, une carrière, un rond de longe, des paddocks
                         ainsi qu’un parcours de cross, afin d’assurer des conditions optimales de confort et de sécurité
                         pour nos cavaliers et nos chevaux.</p>
-                    <a href="#" class="readmore">Voir</a>
+                    <a href="{{ path('app_infrastructures') }}" class="readmore">Voir</a>
                 </div>
             </div><!-- end col -->
 
@@ -355,7 +355,7 @@ surcharge #}
                     <h4>Atelier ESAT</h4>
                     <p>Notre équipe est composée de professionnels accompagnés par des travailleurs en situation de
                         handicap issus de l’ESAT.</p>
-                    <a href="#" class="readmore">Voir</a>
+                    <a href="{{ path('app_a_propos') }}" class="readmore">Voir</a>
                 </div>
             </div><!-- end col -->
         </div><!-- end row -->

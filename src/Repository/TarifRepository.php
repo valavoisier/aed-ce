@@ -26,6 +26,18 @@ class TarifRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    /**
+     * @return list<string>
+     */
+    public function findCategories(): array
+    {
+        return $this->createQueryBuilder('t')
+            ->select('DISTINCT t.categorie')
+            ->orderBy('t.categorie', 'ASC')
+            ->getQuery()
+            ->getSingleColumnResult();
+    }
+
 //    /**
 //     * @return Tarif[] Returns an array of Tarif objects
 //     */

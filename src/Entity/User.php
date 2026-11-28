@@ -177,4 +177,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         return $this->prenom . ' ' . $this->nom;
     }
+
+    public function __toString(): string
+{
+    return (string) $this->prenom;
+}
 }

@@ -79,11 +79,12 @@ cta_path: 'app_contact'
             <div class="col-md-3 col-sm-6">
                 <div class="teammembers">
                     <div class="entry">
-                        <img src="{{ asset('uploads/' ~ m.photo) }}" alt="{{ m.nom }} {{ m.prenom }}" class="img-fluid">
+                        <img src="{{ asset('uploads/moniteurs/' ~ m.photo) }}" alt="{{ m.nom }} {{ m.prenom }}" class="img-fluid">
 
                         <div class="magnifier">
                             <div class="visible-buttons1 teambuttons">
-                                <img src="{{ asset('uploads/' ~ m.diplome) }}" alt="Diplôme de {{ m.nom }} {{ m.prenom }}" class="img-fluid"><p></p>
+                                <img src="{{ asset('uploads/moniteurs/' ~ m.diplome) }}" alt="Diplôme de {{ m.nom }} {{ m.prenom }}" class="img-fluid">
+                                <p></p>
 
                                <!-- <div class="social-links">
                                     <a href="#"><i class="fa-brands fa-facebook"></i></a>
