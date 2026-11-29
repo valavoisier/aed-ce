@@ -52,7 +52,7 @@ class DashboardController extends AbstractDashboardController
 
     public function configureMenuItems(): iterable
     {
-        yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
+        yield MenuItem::linkToDashboard('Tableau de bord', 'fa fa-home');
         yield MenuItem::linkToRoute('Voir le site', 'fa fa-globe', 'app_home')->setLinkTarget('_blank');
         yield MenuItem::section('Contenu');
         yield MenuItem::linkTo(ActiviteCrudController::class, 'Activités', 'fas fa-list'); 

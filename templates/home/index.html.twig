@@ -365,11 +365,12 @@ surcharge #}
 <section class="section db">
     <div class="container">
         <div class="row">
+            {% set ageCentre = "now"|date("Y") - 1974 %}
             <div class="col-lg-4 col-md-4">
                 <div class="stat-count">
                     <h4 class="stat-timer">1974</h4>
-                    <h3><i class="fa-solid fa-calendar"></i> + 50 ans</h3>
-                    <p>52 ans d'éxistance </p>
+                    <h3><i class="fa-solid fa-calendar"></i> {{ ageCentre }} ans</h3>
+                    <p>Nombre d'années d'éxistance </p>
                 </div><!-- stat-count -->
             </div><!-- end col -->
 
@@ -383,7 +384,7 @@ surcharge #}
 
             <div class="col-lg-4 col-md-4">
                 <div class="stat-count">
-                    <h4 class="stat-timer">35</h4>
+                    <h4 class="stat-timer">{{ nbEquides }}</h4>
                     <h3><i class="fa-solid fa-horse"></i> Cavalerie</h3>
                     <p>Nombre de chevaux et poneys au sein de notre cavalerie.</p>
                 </div><!-- stat-count -->
