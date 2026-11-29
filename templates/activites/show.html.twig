@@ -86,6 +86,14 @@
                                 {% endfor %}
                             {% endif %}
 
+                            {% if facebookPosts is not empty %}
+                                <hr class="invis">
+
+                                <div class="row">
+                                    {% include 'partials/facebook-posts.html.twig' with {posts: facebookPosts, item_class: 'col-12 mb-4'} only %}
+                                </div>
+                            {% endif %}
+
                             <hr class="invis">
                         </div><!-- end desc -->
                     </div><!-- end blog -->

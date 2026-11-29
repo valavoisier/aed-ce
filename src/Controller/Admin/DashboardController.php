@@ -60,6 +60,7 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(MoniteurCrudController::class, 'Moniteurs', 'fas fa-user');
         yield MenuItem::linkTo(TarifCrudController::class, 'Tarifs', 'fas fa-euro');
         yield MenuItem::linkTo(PlanningCrudController::class, 'Planning', 'fas fa-calendar-alt');
+        yield MenuItem::linkTo(FacebookPostCrudController::class, 'Publications Facebook', 'fab fa-facebook');
         yield MenuItem::section('Utilisateurs');
         yield MenuItem::linkTo(UserCrudController::class, 'Utilisateurs', 'fas fa-users');
         // yield MenuItem::linkTo(SomeCrudController::class, 'The Label', 'fas fa-list');

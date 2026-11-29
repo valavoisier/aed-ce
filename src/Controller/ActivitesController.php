@@ -3,7 +3,9 @@
 namespace App\Controller;
 
 use App\Entity\Activite;
+use App\Enum\CategorieFacebookPost;
 use App\Repository\ActiviteRepository;
+use App\Repository\FacebookPostRepository;
 use App\Repository\TarifRepository;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -64,11 +66,12 @@ final class ActivitesController extends AbstractController
     public function show(
         #[MapEntity(mapping: ['slug' => 'slug'])] Activite $activite,
         TarifRepository $tarifRepository,
+        FacebookPostRepository $facebookPosts,
     ): Response {
-        return $this->renderActivite($activite, $tarifRepository);
+        return $this->renderActivite($activite, $tarifRepository, $facebookPosts);
     }
 
-    private function renderActivite(Activite $activite, TarifRepository $tarifRepository): Response
+    private function renderActivite(Activite $activite, TarifRepository $tarifRepository, ?FacebookPostRepository $facebookPosts = null): Response
     {
         $tarifs = [];
         foreach ($activite->getCategoriesTarifs() as $categorie) {
@@ -77,9 +80,15 @@ final class ActivitesController extends AbstractController
             }
         }
 
+        // La page Stages est l'Activite de slug « stages » : on y intègre les publications Facebook correspondantes.
+        $stagesPosts = 'stages' === $activite->getSlug() && $facebookPosts
+            ? $facebookPosts->findVisibleByCategorie(CategorieFacebookPost::Stages->value)
+            : [];
+
         return $this->render('activites/show.html.twig', [
             'activite' => $activite,
             'tarifs' => $tarifs,
+            'facebookPosts' => $stagesPosts,
         ]);
     }
 }

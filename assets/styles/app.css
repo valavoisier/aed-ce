@@ -2565,6 +2565,41 @@ RESPONSIVE
 .swiper-button-prev:after {
     font-size: 20px;
 }
+/* Forcer les iframes Facebook dans le swiper */
+
+.swiper-courses iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 730px !important;
+    border: 0 !important;
+}
+
+/* Chaque slide garde la même hauteur */
+
+.swiper-courses .course-box {
+    height: 730px;
+    overflow: hidden;
+}
+
+.swiper-courses iframe[src*="facebook.com"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 730px !important;
+    border: 0 !important;
+}
+
+/* Publications Facebook hors swiper (page Stages) : le code iframe collé garde ses attributs width/height */
+.facebook-post {
+    overflow: hidden;
+}
+
+.facebook-post iframe {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: 0 !important;
+    height: 730px !important;
+}
 
 /* nav-link hérite des styles navbar BS3 pour la navbar transparente */
 .header:not(.header-normal) .navbar-nav .nav-link {

@@ -1,0 +1,13 @@
+{#
+    Publications Facebook (code iframe collé depuis EasyAdmin).
+    Paramètres :
+      - posts      : collection de FacebookPost
+      - item_class : classe de l'élément conteneur (ex. "swiper-slide" dans un swiper, "col-12" dans une grille)
+#}
+{% for facebookPost in posts %}
+    <div class="{{ item_class|default('') }}">
+        <div class="course-box facebook-post">
+            {{ facebookPost.iframe|raw }}
+        </div><!-- end box -->
+    </div>
+{% endfor %}
