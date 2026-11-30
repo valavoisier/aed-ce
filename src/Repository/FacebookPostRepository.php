@@ -39,6 +39,20 @@ class FacebookPostRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    /**
+     * @param list<string> $categories
+     *
+     * @return list<FacebookPost>
+     */
+    public function findVisibleByCategories(array $categories): array
+    {
+        return $this->createVisibleQueryBuilder()
+            ->andWhere('p.categorie IN (:categories)')
+            ->setParameter('categories', $categories)
+            ->getQuery()
+            ->getResult();
+    }
+
     // Les publications sans ordre passent après les autres, puis l'id départage les ex æquo.
     private function createVisibleQueryBuilder(): QueryBuilder
     {

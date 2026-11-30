@@ -12,6 +12,7 @@ document.addEventListener('turbo:load', function () {
     _initStatCounters();
     _initTooltips();
     _initCoursesSwiper();
+    _initTestimonialsSwiper();
 });
 
 /* ─────────────────────────────────────────────
@@ -119,6 +120,39 @@ function _initCoursesSwiper() {
         navigation: {
             nextEl: '.swiper-button-next',
             prevEl: '.swiper-button-prev',
+        },
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+        },
+        breakpoints: {
+            0: { slidesPerView: 1 },
+            576: { slidesPerView: 2 },
+            992: { slidesPerView: 3 },
+        },
+    });
+}
+
+/* ─────────────────────────────────────────────
+   Swiper (témoignages — page Equi-Handi)
+   Mêmes options que le carousel de cours, flèches scopées au conteneur.
+   rewind (et non loop) : fonctionne quel que soit le nombre de témoignages.
+───────────────────────────────────────────── */
+var _testimonialsSwiper = null;
+function _initTestimonialsSwiper() {
+    var el = document.querySelector('.swiper-testimonials');
+    if (!el || typeof Swiper === 'undefined') return;
+    if (_testimonialsSwiper) {
+        _testimonialsSwiper.destroy(true, true);
+        _testimonialsSwiper = null;
+    }
+    var wrap = el.parentElement;
+    _testimonialsSwiper = new Swiper(el, {
+        rewind: true,
+        spaceBetween: 30,
+        navigation: {
+            nextEl: wrap.querySelector('.swiper-button-next'),
+            prevEl: wrap.querySelector('.swiper-button-prev'),
         },
         autoplay: {
             delay: 3000,

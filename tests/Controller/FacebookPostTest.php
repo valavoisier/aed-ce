@@ -46,12 +46,14 @@ class FacebookPostTest extends WebTestCase
         $this->createPost(CategorieFacebookPost::Club, 'club', 1);
         $this->createPost(CategorieFacebookPost::Stages, 'stage', 2);
         $this->createPost(CategorieFacebookPost::Club, 'masque', 3, true);
+        $this->createPost(CategorieFacebookPost::CoursParticulier, 'particulier', 4);
         $this->entityManager->flush();
 
         $this->client->request('GET', '/');
 
         self::assertResponseIsSuccessful();
         self::assertSelectorCount(2, '.swiper-courses .swiper-slide iframe');
+        self::assertSelectorNotExists('.swiper-courses iframe[title="particulier"]');
         self::assertSelectorExists('.swiper-courses iframe[title="club"]');
         self::assertSelectorNotExists('.swiper-courses iframe[title="masque"]');
     }
@@ -73,6 +75,20 @@ class FacebookPostTest extends WebTestCase
         $this->client->request('GET', '/activites/balades');
 
         self::assertSelectorNotExists('.facebook-post');
+    }
+
+    public function testPlanningPageDisplaysOnlyVisibleCoursParticulierPosts(): void
+    {
+        $this->createPost(CategorieFacebookPost::CoursParticulier, 'particulier', 1);
+        $this->createPost(CategorieFacebookPost::CoursParticulier, 'masque', 2, true);
+        $this->createPost(CategorieFacebookPost::Stages, 'stage', 3);
+        $this->entityManager->flush();
+
+        $this->client->request('GET', '/planning');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorCount(1, '.facebook-post iframe');
+        self::assertSelectorExists('.facebook-post iframe[title="particulier"]');
     }
 
     private function createPost(CategorieFacebookPost $categorie, string $name, ?int $ordre, bool $cache = false): void
