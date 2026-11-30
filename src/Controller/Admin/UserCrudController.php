@@ -33,8 +33,8 @@ class UserCrudController extends AbstractCrudController
             ->onlyOnForms()
             ->setRequired(Crud::PAGE_NEW === $pageName)
             ->setHelp(Crud::PAGE_NEW === $pageName
-                ? 'Jamais stocké en clair : chiffré automatiquement à l\'enregistrement.'
-                : 'Laissez ce champ vide pour conserver le mot de passe actuel.');
+                ? 'Minimum 8 caractères avec au moins une majuscule, une minuscule, un chiffre et un caractère spécial. Jamais stocké en clair : chiffré automatiquement à l\'enregistrement.'
+                : 'Laissez ce champ vide pour conserver le mot de passe actuel. Si vous le modifiez : minimum 8 caractères avec au moins une majuscule, une minuscule, un chiffre et un caractère spécial.');
     }
 
     public function configureCrud(Crud $crud): Crud

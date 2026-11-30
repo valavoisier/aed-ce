@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Enum\CategorieFacebookPost;
 use App\Repository\FacebookPostRepository;
 use App\Repository\MoniteurRepository;
 use App\Repository\CavalerieRepository;
@@ -19,7 +20,10 @@ class HomeController extends AbstractController
         return $this->render('home/index.html.twig', [
             'moniteurs' => $moniteurs,
             'nbEquides' => $cavalerieRepo->count([]),
-            'facebookPosts' => $facebookPosts->findVisible(),
+            'facebookPosts' => $facebookPosts->findVisibleByCategories([
+                CategorieFacebookPost::Club->value,
+                CategorieFacebookPost::Stages->value,
+            ]),
         ]);
     }
 }

@@ -2565,6 +2565,49 @@ RESPONSIVE
 .swiper-button-prev:after {
     font-size: 20px;
 }
+/* Swiper témoignages : flèches hors du slider, cartes de même hauteur */
+.swiper-testimonials-wrap {
+    position: relative;
+    padding: 0 45px;
+}
+
+.swiper-testimonials .swiper-wrapper {
+    align-items: stretch;
+}
+
+.swiper-testimonials .swiper-slide {
+    height: auto;
+    display: flex;
+}
+
+.swiper-testimonials .testimonial {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: 4rem 3rem;
+}
+
+.swiper-testimonials .testimonial .testimonial-content {
+    flex: 1 1 auto;
+}
+
+/* Établissement toujours aligné en bas de carte */
+.swiper-testimonials .testimonial .rating {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+@media (max-width: 575.98px) {
+    .swiper-testimonials-wrap {
+        padding: 0 35px;
+    }
+
+    .swiper-testimonials .testimonial {
+        padding: 3rem 1.5rem;
+    }
+}
+
 /* Forcer les iframes Facebook dans le swiper */
 
 .swiper-courses iframe {

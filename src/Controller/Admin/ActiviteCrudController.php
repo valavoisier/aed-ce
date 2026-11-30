@@ -61,6 +61,7 @@ class ActiviteCrudController extends AbstractCrudController
                     'Obstacle' => 'cheval-saut-obstacle.png',
                     'Pension' => 'cheval-pension.png',
                     'Stage' => 'equifun.png',
+                    'Anniversaire' => 'anniversaire-poney.png'
                 ])
                 ->setHelp('Choisissez une image parmi les bandeaux disponibles.'),
 

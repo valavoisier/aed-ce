@@ -76,13 +76,21 @@ breadcrumb: 'planning'
 
                         </div>
 
+                        {% if facebookPosts is not empty %}
+                            <hr class="invis">
+
+                            <div class="row">
+                                {% include 'partials/facebook-posts.html.twig' with {posts: facebookPosts, item_class: 'col-md-6 col-xl-4 mb-4'} only %}
+                            </div>
+                        {% endif %}
+
                     </div><!-- end blog -->
                 </div><!-- end content -->
 
                 <div class="authorbox">
                     <div class="site-publisher clearfix">
                         <img src="uploads/FFE-Logo-Cheval-Club-de-France.jpg" alt="Logo Cheval Club de France" class="img-fluid img-circle">
-                        <a href="single-agency.html" title="">
+                        <a href="{{ path('app_activites_show', {'slug': 'stages'}) }}" title="">
                             <h4><small>Vacances Scolaires</small> <span>STAGES</span>🏇🎉</h4>
                         </a>
                         <p>Réservez-vite votre stage auprès de votre moniteur...</p>

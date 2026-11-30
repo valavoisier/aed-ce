@@ -132,55 +132,34 @@ cta_path: 'app_contact'
                 iaculis. Donec consectetur accumsan arcu, sit amet fringilla ex ultricies.</p>
         </div><!-- end title -->
 
-        <div class="row">
-            <div class="col-md-4">
-                <div class="box testimonial">
-                    <p class="testiname"><strong><img src="{{ asset('uploads/testimonial_01.png') }}" alt="" class="img-circle">
-                            Jenny LUXURY</strong></p>
-                    <p>Quisque porttitor eros quis leo pulvinar, at hendrerit sapien iaculis. Donec consectetur
-                        accumsan arcu, sit amet fringilla ex ultricies.</p>
-                    <div class="rating">
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                    </div>
-                </div><!-- end testimonial -->
-            </div><!-- end col -->
-
-            <div class="col-md-4">
-                <div class="box testimonial">
-                    <p class="testiname"><strong><img src="{{ asset('uploads/testimonial_01.png') }}" alt="" class="img-circle">
-                            Martin LEO</strong></p>
-                    <p>Quisque porttitor eros quis leo pulvinar, at hendrerit sapien iaculis. Donec consectetur
-                        accumsan arcu, sit amet fringilla ex ultricies.</p>
-                    <div class="rating">
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star-o"></i>
-                    </div>
-                </div><!-- end testimonial -->
-            </div><!-- end col -->
-
-            <div class="col-md-4">
-                <div class="box testimonial">
-                    <p class="testiname"><strong><img src="{{ asset('uploads/testimonial_01.png') }}" alt="" class="img-circle">
-                            John DOE</strong></p>
-                    <p>Quisque porttitor eros quis leo pulvinar, at hendrerit sapien iaculis. Donec consectetur
-                        accumsan arcu, sit amet fringilla ex ultricies.</p>
-                    <div class="rating">
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                    </div>
-                </div><!-- end testimonial -->
-            </div><!-- end col -->
-        </div><!-- end row -->
+        {% if temoignages|length > 0 %}
+        <div class="swiper-testimonials-wrap">
+            <div class="swiper swiper-testimonials">
+                <div class="swiper-wrapper">
+                    {% for temoignage in temoignages %}
+                    <div class="swiper-slide">
+                        <div class="box testimonial">
+                            <p class="testiname"><strong>{% if temoignage.photo %}<img src="{{ asset('uploads/temoignages/' ~ temoignage.photo) }}" alt="{{ temoignage.prenom }} {{ temoignage.nom }}" class="img-circle">
+                                    {% endif %}{{ temoignage.prenom }} {{ temoignage.nom }}</strong></p>
+                            <p class="testimonial-content">{{ temoignage.contenu|nl2br }}</p>
+                            {% if temoignage.etablissement %}
+                            <div class="rating">
+                                <p><strong>{{ temoignage.etablissement }}</strong></p>
+                            </div>
+                            {% endif %}
+                        </div><!-- end testimonial -->
+                    </div><!-- end swiper-slide -->
+                    {% endfor %}
+                </div><!-- end swiper-wrapper -->
+            </div><!-- end swiper-testimonials -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div><!-- end swiper-testimonials-wrap -->
+        {% else %}
+        <div class="text-center">
+            <p>Aucun témoignage disponible pour le moment.</p>
+        </div>
+        {% endif %}
     </div><!-- end container -->
 </section>
 <div class="video-container">
