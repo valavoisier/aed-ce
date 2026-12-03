@@ -2608,27 +2608,41 @@ RESPONSIVE
     }
 }
 
-/* Forcer les iframes Facebook dans le swiper */
+/* Forcer les iframes Facebook dans le swiper.
+   Elles vivent dans une couche superposée (voir _mountFacebookFrames dans custom.js),
+   positionnée par JS au-dessus de leur slide : width/transform sont posés en JS. */
 
-.swiper-courses iframe {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 730px !important;
-    border: 0 !important;
+.swiper-courses {
+    position: relative;
 }
 
-/* Chaque slide garde la même hauteur */
+.swiper-courses .facebook-frames-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.swiper-courses .facebook-frames-layer iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    max-width: none !important;
+    height: 730px !important;
+    border: 0 !important;
+    pointer-events: auto;
+    will-change: transform;
+}
+
+/* Chaque slide garde la même hauteur et sert de placeholder à son iframe ;
+   le fond reste visible tant que l'iframe n'a pas affiché son contenu. */
 
 .swiper-courses .course-box {
     height: 730px;
     overflow: hidden;
-}
-
-.swiper-courses iframe[src*="facebook.com"] {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 730px !important;
-    border: 0 !important;
+    background: #f1ebe6;
 }
 
 /* Publications Facebook hors swiper (page Stages) : le code iframe collé garde ses attributs width/height */
