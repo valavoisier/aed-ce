@@ -1,0 +1,8 @@
+<div class="{{ embed.height ? 'video-embed-fixed' : 'ratio ratio-16x9' }}{{ embed.isPortrait ? ' video-embed-portrait' : '' }} mb-4"
+    data-video-provider="{{ embed.provider.value }}">
+    <iframe src="{{ embed.embedUrl }}" title="{{ title }}"
+        {% if embed.height %}height="{{ embed.height }}"{% endif %}
+        loading="lazy" allowfullscreen
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>

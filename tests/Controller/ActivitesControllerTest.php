@@ -59,6 +59,52 @@ class ActivitesControllerTest extends WebTestCase
         self::assertSelectorCount(1, 'iframe');
     }
 
+    public function testActivityWithYouTubeAndFacebookVideosRendersMatchingEmbeds(): void
+    {
+        $this->createActivite('mixte', galerieVideos: [
+            'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            'https://www.facebook.com/aed/videos/123456789/',
+            'https://example.com/inconnue',
+        ]);
+
+        $this->client->request('GET', '/activites/mixte');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorCount(2, 'iframe');
+        self::assertSelectorExists('.ratio-16x9[data-video-provider="youtube"] iframe[src="https://www.youtube.com/embed/dQw4w9WgXcQ"]:not([height])');
+        self::assertSelectorExists('.video-embed-fixed[data-video-provider="facebook"] iframe[height="600"][src^="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Faed%2Fvideos%2F123456789%2F"][src$="height=600"]');
+    }
+
+    public function testFacebookReelIsRenderedInSidebar(): void
+    {
+        $this->createActivite('reel', galerieVideos: [
+            'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            'https://www.facebook.com/reel/123456',
+        ]);
+
+        $this->client->request('GET', '/activites/reel');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorCount(2, 'iframe');
+        self::assertSelectorCount(1, '.col-md-8 iframe');
+        self::assertSelectorExists('.col-md-8 [data-video-provider="youtube"] iframe');
+        self::assertSelectorCount(1, '.sidebar .video-embed-portrait[data-video-provider="facebook"] iframe[title$=" 2"]');
+    }
+
+    public function testVideoUrlsAreValidated(): void
+    {
+        $activite = (new Activite())->setGalerieVideos([
+            'https://www.facebook.com/aed/videos/1/',
+            'https://youtu.be/abc',
+            'https://vimeo.com/1',
+        ]);
+
+        $violations = static::getContainer()->get('validator')->validateProperty($activite, 'galerieVideos');
+
+        self::assertCount(1, $violations);
+        self::assertStringContainsString('https://vimeo.com/1', $violations[0]->getMessage());
+    }
+
     public function testActivityWithGalleryAndVideosAndBackgroundVideo(): void
     {
         $this->createActivite('complet', galerieImages: ['a.jpg'], galerieVideos: ['https://www.youtube.com/embed/abc'], videoFond: 'fond.mp4');

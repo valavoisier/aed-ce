@@ -2658,6 +2658,24 @@ RESPONSIVE
     height: 730px !important;
 }
 
+/* Vidéos à hauteur fixe (Facebook) : largeur responsive, hauteur = attribut height de l'iframe,
+   la vidéo est affichée en entier par le lecteur (bandes noires si besoin) */
+.video-embed-fixed {
+    max-width: 560px;
+    margin-inline: auto;
+}
+
+.video-embed-fixed iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+}
+
+/* Vidéos verticales (Reels) : occupent toute la largeur de la sidebar */
+.video-embed-fixed.video-embed-portrait {
+    max-width: none;
+}
+
 /* nav-link hérite des styles navbar BS3 pour la navbar transparente */
 .header:not(.header-normal) .navbar-nav .nav-link {
     color: #fff !important;

@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\ActiviteRepository;
+use App\Validator\SupportedVideoUrl;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -76,9 +77,10 @@ class Activite
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $galerieImages = [];
 
-    /** @var list<string>|null URLs d'intégration (iframe) des vidéos */
+    /** @var list<string>|null URLs des vidéos publiques YouTube ou Facebook (le fournisseur est détecté à l'affichage) */
     #[Assert\All([
         new Assert\Url(message: 'L\'URL de la vidéo n\'est pas valide.', protocols: ['https']),
+        new SupportedVideoUrl(),
     ])]
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $galerieVideos = null;

@@ -75,14 +75,23 @@
                                 </div><!-- end carousel -->
                             {% endif %}
 
-                            {% if activite.hasGalerieVideos %}
+                            {# Vidéos verticales (Reels Facebook) dans la sidebar, les autres ici #}
+                            {% set videos = [] %}
+                            {% for video in activite.galerieVideos %}
+                                {% set embed = video_embed(video) %}
+                                {% if embed %}
+                                    {% set videos = videos|merge([{embed: embed, title: activite.titre ~ ' - vidéo ' ~ loop.index}]) %}
+                                {% endif %}
+                            {% endfor %}
+
+                            {% set mainVideos = videos|filter(v => not v.embed.isPortrait) %}
+                            {% set sidebarVideos = videos|filter(v => v.embed.isPortrait) %}
+
+                            {% if mainVideos is not empty %}
                                 <hr class="invis">
 
-                                {% for video in activite.galerieVideos %}
-                                    <div class="ratio ratio-16x9 mb-4">
-                                        <iframe src="{{ video }}" title="{{ activite.titre }} - vidéo {{ loop.index }}"
-                                            loading="lazy" allowfullscreen></iframe>
-                                    </div>
+                                {% for v in mainVideos %}
+                                    {% include 'activites/_video.html.twig' with {embed: v.embed, title: v.title} only %}
                                 {% endfor %}
                             {% endif %}
 
@@ -117,6 +126,14 @@
                         {{ activite.descriptionEncart|raw }}
                     </div>
                 </div><!-- end widget -->
+
+                {% if sidebarVideos is not empty %}
+                    <div class="widget clearfix">
+                        {% for v in sidebarVideos %}
+                            {% include 'activites/_video.html.twig' with {embed: v.embed, title: v.title} only %}
+                        {% endfor %}
+                    </div><!-- end widget -->
+                {% endif %}
 
                 {% if tarifs is not empty %}
                     <div class="widget clearfix">

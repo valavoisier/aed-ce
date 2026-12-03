@@ -19,6 +19,11 @@ use Symfony\Component\Validator\Constraints\File;
 
 class ActiviteCrudController extends AbstractCrudController
 {
+    public const IMAGE_UPLOAD_DIR = 'public/uploads/activites/';
+    public const IMAGE_BASE_PATH = '/uploads/activites/';
+    public const VIDEO_UPLOAD_DIR = 'public/video/';
+    public const VIDEO_BASE_PATH = '/video/';
+
     public function __construct(
         private readonly TarifRepository $tarifRepository
     ) {
@@ -70,8 +75,8 @@ class ActiviteCrudController extends AbstractCrudController
             TextField::new('titrePrincipal', 'Titre principal'),
 
             ImageField::new('imagePrincipale', 'Image principale')
-                ->setBasePath('/uploads/activites/')
-                ->setUploadDir('public/uploads/activites/')
+                ->setBasePath(self::IMAGE_BASE_PATH)
+                ->setUploadDir(self::IMAGE_UPLOAD_DIR)
                 ->setUploadedFileNamePattern('[randomhash].[extension]')
                 ->setRequired(false),
 
@@ -82,8 +87,8 @@ class ActiviteCrudController extends AbstractCrudController
             TextField::new('titreEncart', 'Titre encart'),
 
             ImageField::new('imageEncart', 'Image encart')
-                ->setBasePath('/uploads/activites/')
-                ->setUploadDir('public/uploads/activites/')
+                ->setBasePath(self::IMAGE_BASE_PATH)
+                ->setUploadDir(self::IMAGE_UPLOAD_DIR)
                 ->setUploadedFileNamePattern('[randomhash].[extension]')
                 ->setRequired(false),
 
@@ -96,13 +101,13 @@ class ActiviteCrudController extends AbstractCrudController
                         'accept' => 'image/jpeg,image/png,image/webp',
                     ],
                 ])
-                ->setBasePath('/uploads/activites/')
-                ->setUploadDir('public/uploads/activites/')
+                ->setBasePath(self::IMAGE_BASE_PATH)
+                ->setUploadDir(self::IMAGE_UPLOAD_DIR)
                 ->setUploadedFileNamePattern('[randomhash].[extension]')
                 ->setRequired(false),
 
             ArrayField::new('galerieVideos', 'Galerie vidéos')
-                ->setHelp('Une URL YouTube embed par ligne'),
+                ->setHelp('Une URL https par vidéo (ajoutez un élément par vidéo). Vidéos publiques YouTube (youtube.com/watch?v=…, youtu.be/…, youtube.com/embed/…, youtube.com/shorts/…) ou Facebook (facebook.com/…/videos/…, facebook.com/watch/?v=…, facebook.com/reel/…, fb.watch/…). Le fournisseur est détecté automatiquement.'),
 
             ChoiceField::new('categoriesTarifs', 'Catégories de tarifs')
                 ->setChoices($this->tarifCategoryChoices())
@@ -115,8 +120,8 @@ class ActiviteCrudController extends AbstractCrudController
                         'accept' => 'video/mp4',
                     ],
                 ])
-                ->setBasePath('/video/')
-                ->setUploadDir('public/video/')
+                ->setBasePath(self::VIDEO_BASE_PATH)
+                ->setUploadDir(self::VIDEO_UPLOAD_DIR)
                 ->setUploadedFileNamePattern('[randomhash].[extension]')
                 ->setFileConstraints(
                     new File(
