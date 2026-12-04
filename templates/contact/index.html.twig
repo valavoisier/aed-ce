@@ -20,7 +20,7 @@
                     <h4>Téléphone</h4>
                     <small>Téléphone: 03 23 22 40 49</small>
                     <small>Fax: 03 23 22 40 50</small>
-                    <p><a href="mailto:coordo.equi@aed-asso.fr">coordo.equi@aed-asso.fr</a></p>
+                    <p><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
                 </div>
             </div>
 
@@ -53,14 +53,23 @@
                         les plus brefs délais.</p>
                 </div>
 
-                <form class="big-contact-form" role="search">
-                    <input type="text" class="form-control" placeholder="Votre nom..">
-                    <input type="email" class="form-control" placeholder="Votre email..">
-                    <input type="text" class="form-control" placeholder="Votre téléphone..">
-                    <input type="text" class="form-control" placeholder="Sujet..">
-                    <textarea class="form-control" placeholder="Votre message.."></textarea>
+                <div id="formulaire-contact">
+                    {% for message in app.flashes('success') %}
+                        <div class="alert alert-success" role="status">{{ message }}</div>
+                    {% endfor %}
+                    {% for message in app.flashes('error') %}
+                        <div class="alert alert-danger" role="alert">{{ message }}</div>
+                    {% endfor %}
+                </div>
+
+                {{ form_start(contactForm, {'attr': {'class': 'big-contact-form', 'data-turbo': 'false', 'novalidate': 'novalidate'}}) }}
+                    {% for field in contactForm %}
+                        {% if field.vars.name != '_token' %}
+                            {{ form_row(field, {'label': false, 'attr': field.vars.attr|merge({'aria-label': field.vars.label})}) }}
+                        {% endif %}
+                    {% endfor %}
                     <button type="submit" class="btn btn-primary">Envoyer</button>
-                </form>
+                {{ form_end(contactForm) }}
             </div>
         </div>
 

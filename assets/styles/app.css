@@ -961,6 +961,15 @@ CONTACT
     height: 120px !important;
 }
 
+.big-contact-form .mb-3 {
+    margin-bottom: 0 !important;
+}
+
+.big-contact-form .invalid-feedback {
+    margin: -4px 0 10px;
+    text-align: left;
+}
+
 .big-contact-form .form-control::-moz-placeholder {
     color: #b9b9b9;
     opacity: 1;

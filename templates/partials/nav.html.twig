@@ -6,7 +6,7 @@
                     <p>
                         <strong><i class="fa-solid fa-phone"></i></strong> 03 23 22 40 49 &nbsp;&nbsp;
                         <strong><i class="fa-solid fa-envelope"></i></strong> <a
-                            href="mailto:coordo.equi@aed-asso.fr">coordo.equi@aed-asso.fr</a>
+                            href="mailto:{{ contact_email }}">{{ contact_email }}</a>
                     </p>
                 </div><!-- end left -->
                 <div class="col-md-6 col-sm-6 d-none d-sm-block text-end">
@@ -107,7 +107,7 @@
                                                 <h5><a href="#">Licence 2027</a></h5>
                                                 <small>- 18 ans 29€</small>
                                                 <small>+ 18 ans 40€</small>
-                                                <a href="#" class="menu-button">Renouveler</a>
+                                                <a href="{{ path('app_tarifs') }}" class="menu-button">Renouveler</a>
                                             </div><!-- end widget -->
                                         </div>
                                     </div>
