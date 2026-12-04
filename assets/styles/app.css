@@ -1608,6 +1608,9 @@ BLOG
 
 .authorbox img {
     min-width: 130px;
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
     margin: 10px 30px 0 0 !important;
 }
 
@@ -2441,6 +2444,8 @@ RESPONSIVE
         float: none;
         margin: 0 0 30px !important;
         min-width: 100px;
+        width: 100px;
+        height: 100px;
     }
 
     .media-left,
@@ -2807,3 +2812,120 @@ RESPONSIVE
 .card-header {
     background: #f8f9fa;
 }
+
+/* ═══════════════════════════════════════════════════════
+   IMAGES : mise en page indépendante des dimensions sources
+   Le conteneur impose le ratio, l'image le remplit (jamais déformée).
+   Usage : <div class="media-frame media-frame--wide"><img src="…" alt="…"></div>
+   Ratios : --square 1/1, --portrait 3/4, --landscape 4/3, --photo 3/2, --wide 16/9, --banner 8/3
+   Options : --contain (image entière, sans recadrage), --top (cadrage haut, visages)
+   Variables ajustables : --media-ratio, --media-fit, --media-position
+═══════════════════════════════════════════════════════ */
+
+.media-frame {
+    --media-ratio: 4 / 3;
+    --media-fit: cover;
+    --media-position: center;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--media-ratio);
+    background-color: #f1ebe6;
+}
+
+.media-frame > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: var(--media-fit);
+    object-position: var(--media-position);
+}
+
+.media-frame--square { --media-ratio: 1 / 1; }
+.media-frame--portrait { --media-ratio: 3 / 4; }
+.media-frame--landscape { --media-ratio: 4 / 3; }
+.media-frame--photo { --media-ratio: 3 / 2; }
+.media-frame--wide { --media-ratio: 16 / 9; }
+.media-frame--banner { --media-ratio: 8 / 3; }
+.media-frame--contain { --media-fit: contain; }
+.media-frame--top { --media-position: center 20%; }
+
+/* Galerie d'activité : photos de formats variés, affichées en entier à hauteur constante */
+.media-frame--gallery {
+    --media-ratio: 3 / 2;
+    --media-fit: contain;
+}
+
+@media (max-width: 575.98px) {
+    .media-frame--gallery {
+        --media-ratio: 4 / 3;
+    }
+}
+
+/* Cartes d'une même rangée : même hauteur, pied de carte aligné */
+.teammembers {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.teammembers .teamdesc {
+    flex: 1 1 auto;
+}
+
+.teammembers > .entry,
+.shop-wrapper > .media-frame {
+    flex: 0 0 auto;
+}
+
+/* Diplôme dans l'overlay : cadre constant, image entière */
+.teambuttons img {
+    width: 100%;
+    aspect-ratio: 10 / 7;
+    object-fit: contain;
+}
+
+.shop-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.shop-wrapper .course-details {
+    flex: 1 1 auto;
+}
+
+/* Encarts (infrastructures, Équi Handi) : colonnes de même hauteur malgré le chevauchement .m30 */
+.event-boxes > [class*="col-"] {
+    display: flex;
+    flex-direction: column;
+}
+
+.event-boxes .box {
+    flex: 1 1 auto;
+}
+
+/* Logos : boîte constante quelle que soit leur proportion */
+img.logo-item {
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+}
+
+/* Image d'en-tête de page */
+img.horse-img {
+    width: 100%;
+    aspect-ratio: 6 / 5;
+    object-fit: contain;
+}
+
+/* Avatars des témoignages : pastille carrée, quelle que soit la photo */
+.testimonial img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+

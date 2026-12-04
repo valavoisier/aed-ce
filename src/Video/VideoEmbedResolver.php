@@ -135,6 +135,7 @@ final class VideoEmbedResolver
             ], '', '&', \PHP_QUERY_RFC3986),
             self::FACEBOOK_PLAYER_HEIGHT,
             $orientation,
+            $videoUrl,
         );
     }
 }

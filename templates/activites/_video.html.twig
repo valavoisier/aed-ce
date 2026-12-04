@@ -5,4 +5,12 @@
         loading="lazy" allowfullscreen
         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    {# Sur mobile, Facebook redirige le lecteur vers m.facebook.com qui peut refuser de lire la vidéo en iframe #}
+    {% if embed.sourceUrl %}
+        <p class="video-embed-fallback text-center mt-2 mb-0">
+            <a href="{{ embed.sourceUrl }}" target="_blank" rel="noopener noreferrer">
+                <i class="fa fa-facebook-official" aria-hidden="true"></i> Voir la vidéo sur Facebook
+            </a>
+        </p>
+    {% endif %}
 </div>

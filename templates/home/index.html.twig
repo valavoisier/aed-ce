@@ -77,8 +77,8 @@ surcharge #}
             {% for m in moniteurs %}
             <div class="col-md-3 col-sm-6">
                 <div class="teammembers">
-                    <div class="entry">
-                        <img src="{{ asset('uploads/moniteurs/' ~ m.photo) }}" alt="{{ m.nom }} {{ m.prenom }}" class="img-fluid">
+                    <div class="entry media-frame media-frame--portrait media-frame--top">
+                        <img src="{{ asset('uploads/moniteurs/' ~ m.photo) }}" alt="{{ m.nom }} {{ m.prenom }}">
 
                         <div class="magnifier">
                             <div class="visible-buttons1 teambuttons">
@@ -240,8 +240,8 @@ surcharge #}
         <div class="row">
             <div class="col-lg-4 col-md-12">
                 <div class="blog-box">
-                    <div class="image-wrap entry">
-                        <img src="{{ asset('uploads/blog_01.jpeg') }}" alt="" class="img-fluid">
+                    <div class="image-wrap entry media-frame media-frame--wide">
+                        <img src="{{ asset('uploads/blog_01.jpeg') }}" alt="">
                         <div class="magnifier">
                             <a href="" title=""><i class="flaticon-add"></i></a>
                         </div>

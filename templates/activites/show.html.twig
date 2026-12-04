@@ -23,9 +23,9 @@
                             <h3>{{ activite.titrePrincipal }}</h3>
                         </div><!-- end blog-meta -->
 
-                        <div class="blog-media">
+                        <div class="blog-media media-frame media-frame--photo">
                             <img src="{{ asset('uploads/activites/' ~ activite.imagePrincipale) }}"
-                                alt="{{ activite.titrePrincipal }}" class="img-fluid img-rounded">
+                                alt="{{ activite.titrePrincipal }}">
                         </div><!-- end media -->
 
                         <div class="blog-desc-big">
@@ -49,13 +49,14 @@
                                         </div>
                                     {% endif %}
 
-                                    <div class="carousel-inner">
+                                    <div class="carousel-inner rounded">
                                         {% for image in activite.galerieImages %}
                                             <div class="carousel-item{% if loop.first %} active{% endif %}">
-                                                <img src="{{ asset('uploads/activites/' ~ image) }}"
-                                                    class="d-block w-100 rounded activite-carousel-image"
-                                                    alt="{{ activite.titre }} - image {{ loop.index }}"
-                                                    {% if not loop.first %}loading="lazy"{% endif %}>
+                                                <div class="media-frame media-frame--gallery">
+                                                    <img src="{{ asset('uploads/activites/' ~ image) }}"
+                                                        alt="{{ activite.titre }} - image {{ loop.index }}"
+                                                        {% if not loop.first %}loading="lazy"{% endif %}>
+                                                </div>
                                             </div>
                                         {% endfor %}
                                     </div>
@@ -114,9 +115,9 @@
 
             <div class="sidebar col-md-4">
                 <div class="widget clearfix">
-                    <div class="banner-widget">
+                    <div class="banner-widget media-frame media-frame--portrait">
                         <img src="{{ asset('uploads/activites/' ~ activite.imageEncart) }}"
-                            alt="{{ activite.titreEncart }}" class="img-fluid img-rounded">
+                            alt="{{ activite.titreEncart }}">
                     </div>
                 </div>
 

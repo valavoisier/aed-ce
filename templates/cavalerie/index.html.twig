@@ -15,10 +15,10 @@
                     <div class="row blog-grid shop-grid">
                         <h3>Nos chevaux</h3>
                         {% for cheval in chevaux %}
-                        <div class="col-md-3">
+                        <div class="col-6 col-md-3">
                             <div class="course-box shop-wrapper">
-                                <div class="image-wrap entry">
-                                    <img src="{{ asset('uploads/cavalerie/' ~ cheval.image) }}" alt="{{ cheval.nom }}" class="img-fluid">
+                                <div class="image-wrap entry media-frame media-frame--square">
+                                    <img src="{{ asset('uploads/cavalerie/' ~ cheval.image) }}" alt="{{ cheval.nom }}" loading="lazy">
                                 </div>
                                 <!-- end image-wrap -->
                                 <div class="course-details shop-box text-center">
@@ -34,10 +34,10 @@
                         <h3>Nos poneys</h3>
 
                         {% for poney in poneys %}
-                        <div class="col-md-3">
+                        <div class="col-6 col-md-3">
                             <div class="course-box shop-wrapper">
-                                <div class="image-wrap entry">
-                                    <img src="{{ asset('uploads/cavalerie/' ~ poney.image) }}" alt="{{ poney.nom }}" class="img-fluid">
+                                <div class="image-wrap entry media-frame media-frame--square">
+                                    <img src="{{ asset('uploads/cavalerie/' ~ poney.image) }}" alt="{{ poney.nom }}" loading="lazy">
                                 </div>
                                 <div class="course-details shop-box text-center">
                                     <h4>

@@ -39,6 +39,7 @@ class VideoEmbedResolverTest extends TestCase
         self::assertSame(VideoProvider::Facebook, $embed->provider);
         self::assertSame('https://www.facebook.com/plugins/video.php?href='.rawurlencode($expectedHref).'&show_text=false&height=600', $embed->embedUrl);
         self::assertSame(600, $embed->height);
+        self::assertSame($expectedHref, $embed->sourceUrl);
     }
 
     /** @return iterable<string, array{string, string}> */

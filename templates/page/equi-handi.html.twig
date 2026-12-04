@@ -21,7 +21,9 @@ cta_path: 'app_contact'
         <div class="row event-boxes">
             <div class="col-md-4">
                 <div class="box m30">
-                    <img src="{{ asset('uploads/label-handi.png') }}" alt="" class="img-fluid">
+                    <div class="media-frame media-frame--landscape media-frame--contain">
+                        <img src="{{ asset('uploads/label-handi.png') }}" alt="">
+                    </div>
                     <div class="event-desc">
                         <small>FFE</small>
                         <h4>Label Équi Handi club</h4>
@@ -41,7 +43,9 @@ cta_path: 'app_contact'
 
             <div class="col-md-4">
                 <div class="box m30">
-                    <img src="{{ asset('uploads/ffe-equi-handi.jpg') }}" alt="" class="img-fluid">
+                    <div class="media-frame media-frame--landscape">
+                        <img src="{{ asset('uploads/ffe-equi-handi.jpg') }}" alt="">
+                    </div>
                     <div class="event-desc">
                         <small>Accompagnement individualisé</small>
                         <h4>Cavalerie adaptée</h4>
@@ -54,7 +58,9 @@ cta_path: 'app_contact'
 
             <div class="col-md-4">
                 <div class="box m30">
-                    <img src="{{ asset('uploads/ffe-equi-handi.jpg') }}" alt="" class="img-fluid">
+                    <div class="media-frame media-frame--landscape">
+                        <img src="{{ asset('uploads/ffe-equi-handi.jpg') }}" alt="">
+                    </div>
                     <div class="event-desc">
                         <small>Nos objectifs</small>
                         <h4>Le bien-être au contact du cheval</h4>
@@ -78,8 +84,8 @@ cta_path: 'app_contact'
             {% for m in moniteurs %}
             <div class="col-md-3 col-sm-6">
                 <div class="teammembers">
-                    <div class="entry">
-                        <img src="{{ asset('uploads/moniteurs/' ~ m.photo) }}" alt="{{ m.nom }} {{ m.prenom }}" class="img-fluid">
+                    <div class="entry media-frame media-frame--portrait media-frame--top">
+                        <img src="{{ asset('uploads/moniteurs/' ~ m.photo) }}" alt="{{ m.nom }} {{ m.prenom }}">
 
                         <div class="magnifier">
                             <div class="visible-buttons1 teambuttons">
