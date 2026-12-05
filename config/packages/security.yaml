@@ -29,6 +29,7 @@ security:
                 default_target_path: /admin
             logout:
                 path: app_logout
+                enable_csrf: true
                 # where to redirect after logout
                 target: app_home
 
